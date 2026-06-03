@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HackNova 2025 | [College Name]</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;--bg2:#0d0d1b;
+  --cyan:#00d4ff;--purple:#8b5cf6;--amber:#f59e0b;--green:#10b981;
+  --text:#e2e8f0;--muted:#6b7280;
+  --card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(7,7,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.05em}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000!important;padding:.45rem 1.1rem;border-radius:6px;font-weight:700!important}
+.nav-cta:hover{opacity:.85}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#hero-canvas{position:absolute;inset:0}
+.hero-content{position:relative;z-index:2;padding:2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(0,212,255,.4);color:var(--cyan);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:.4rem 1rem;border-radius:100px;margin-bottom:1.8rem;animation:pulseBorder 2.5s infinite}
+@keyframes pulseBorder{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,.3)}60%{box-shadow:0 0 0 8px rgba(0,212,255,0)}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,15vw,11rem);line-height:.9;background:linear-gradient(160deg,#fff 20%,var(--cyan) 55%,var(--purple) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.2rem}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--muted);font-weight:300;letter-spacing:.02em;margin-bottom:1.5rem}
+.hero-meta{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-meta span{display:flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--text)}
+.countdown{display:flex;gap:1rem;justify-content:center;margin-bottom:2.8rem;flex-wrap:wrap}
+.cd-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.3rem;min-width:75px;text-align:center}
+.cd-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--cyan);line-height:1}
+.cd-lbl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.15rem}
+.btn-primary{display:inline-block;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;padding:.95rem 2.3rem;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;letter-spacing:.04em;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(0,212,255,.35)}
+.btn-outline{display:inline-block;border:1px solid var(--border);color:var(--text);padding:.95rem 1.8rem;border-radius:8px;font-weight:500;text-decoration:none;margin-left:.8rem;transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.sec-tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:.6rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,6vw,4.5rem);line-height:1;margin-bottom:.8rem}
+.sec-desc{color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:3rem;font-size:.95rem}
+.glow-div{height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.3),transparent)}
+
+/* ABOUT STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;margin-top:3rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem 1.2rem;text-align:center;transition:border-color .3s,transform .3s}
+.stat-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stat-lbl{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+
+/* DOMAINS */
+#domains{background:var(--bg2)}
+.domains-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.domain-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:transform .3s,border-color .3s,box-shadow .3s}
+.domain-card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 30px rgba(0,212,255,.07)}
+.d-icon{font-size:2.2rem;margin-bottom:1rem}
+.d-title{font-weight:700;font-size:1.05rem;margin-bottom:.5rem}
+.d-desc{font-size:.85rem;color:var(--muted);line-height:1.65}
+.d-tag{display:inline-block;margin-top:.9rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:4px;background:rgba(0,212,255,.1);color:var(--cyan)}
+
+/* PRIZES */
+.prize-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:end;max-width:820px;margin:0 auto}
+.prize-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;text-align:center}
+.prize-card.gold{border-color:rgba(245,158,11,.5);box-shadow:0 0 40px rgba(245,158,11,.12);padding-top:2.5rem}
+.prize-card.silver{border-color:rgba(148,163,184,.4)}
+.prize-card.bronze{border-color:rgba(205,127,50,.4)}
+.p-badge{font-size:2.8rem;margin-bottom:.5rem}
+.p-place{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--muted);letter-spacing:.08em}
+.p-amount{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1.1;margin:.4rem 0}
+.gold .p-amount{color:var(--amber)}
+.silver .p-amount{color:#94a3b8}
+.bronze .p-amount{color:#cd7f32}
+.p-perks{list-style:none;margin-top:.8rem}
+.p-perks li{font-size:.78rem;color:var(--muted);padding:.3rem 0;border-top:1px solid var(--border)}
+.p-perks li:first-child{border-top:none}
+.special-prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:2.5rem}
+.sp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center}
+.sp-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+.sp-amt{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--green)}
+.sp-name{font-size:.82rem;font-weight:600;margin-top:.2rem}
+@media(max-width:640px){.prize-wrap{grid-template-columns:1fr}}
+
+/* SCHEDULE */
+#schedule{background:var(--bg2)}
+.tabs{display:flex;gap:0;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}
+.tab-btn{background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:600;color:var(--muted);padding:.7rem 1.4rem;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tab-btn.active{color:var(--cyan);border-color:var(--cyan)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--cyan),var(--purple));opacity:.25;border-radius:2px}
+.tl-item{position:relative;padding:0 0 2rem 1.5rem}
+.tl-item::before{content:'';position:absolute;left:-5px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.tl-time{font-size:.78rem;color:var(--cyan);font-weight:600;letter-spacing:.05em}
+.tl-event{font-weight:700;margin:.2rem 0 .3rem;font-size:.97rem}
+.tl-desc{font-size:.83rem;color:var(--muted);line-height:1.6}
+
+/* RULES */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.rule-item{display:flex;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:border-color .2s}
+.rule-item:hover{border-color:var(--purple)}
+.r-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:rgba(139,92,246,.6);line-height:1;min-width:2rem}
+.r-text{font-size:.87rem;color:var(--muted);line-height:1.65;padding-top:.15rem}
+.r-text strong{color:var(--text)}
+
+/* SPONSORS */
+#sponsors{background:var(--bg2)}
+.tier{margin-bottom:2.5rem}
+.tier-lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.tier-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.sponsors-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.sp-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.8rem;font-weight:700;letter-spacing:.04em;transition:border-color .2s,transform .2s;cursor:default}
+.sp-box:hover{transform:translateY(-2px)}
+.tier.t-gold .sp-box{padding:1.3rem 2.3rem;font-size:1.1rem;border-color:rgba(245,158,11,.25);color:var(--amber)}
+.tier.t-gold .sp-box:hover{border-color:var(--amber)}
+.tier.t-silver .sp-box{border-color:rgba(148,163,184,.2)}
+.tier.t-silver .sp-box:hover{border-color:#94a3b8}
+.tier.t-community .sp-box{font-size:.85rem;color:var(--muted)}
+.tier.t-community .sp-box:hover{border-color:var(--border);color:var(--text)}
+
+/* FAQ */
+.faq-list{max-width:760px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;text-align:left;padding:1.3rem 0;font-family:'Space Grotesk',sans-serif;font-size:.97rem;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q .arr{font-size:1.3rem;color:var(--cyan);transition:transform .3s;flex-shrink:0;line-height:1}
+.faq-item.open .arr{transform:rotate(45deg)}
+.faq-a{overflow:hidden;max-height:0;transition:max-height .4s ease}
+.faq-a-inner{padding:0 0 1.3rem;color:var(--muted);font-size:.88rem;line-height:1.75}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;transition:border-color .3s,transform .3s}
+.contact-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.c-icon{font-size:2rem;margin-bottom:.8rem}
+.c-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+.c-val{font-weight:600;font-size:.92rem;line-height:1.6}
+.c-val a{color:var(--cyan);text-decoration:none}
+.c-val a:hover{text-decoration:underline}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;color:var(--muted);font-size:.82rem}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HackNova</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#prizes">Prizes</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#sponsors">Sponsors</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#register" class="nav-cta">Register Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 [College Name]'s First-Ever Hackathon</div>
+    <h1 class="hero-title">HACK<br>NOVA<br>'25</h1>
+    <p class="hero-sub">48 Hours. Infinite Ideas. One Stage.</p>
+    <div class="hero-meta">
+      <span>📅 March 15–17, 2025</span>
+      <span>📍 [College Name], [City]</span>
+      <span>👥 200+ Hackers</span>
+      <span>🏆 ₹1,00,000+ Prize Pool</span>
+    </div>
+    <div class="countdown">
+      <div class="cd-item"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Mins</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Secs</div></div>
+    </div>
+    <a href="#register" class="btn-primary" id="register">Register Now →</a>
+    <a href="#about" class="btn-outline">Learn More</a>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="sec-tag">About the Event</p>
+    <h2 class="sec-title">What is HackNova?</h2>
+    <p class="sec-desc">HackNova is [College Name]'s inaugural 48-hour hackathon — a high-energy sprint where student innovators build real solutions to real-world problems. Code, design, pitch, and compete against the best minds around.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">48H</div><div class="stat-lbl">Hacking Duration</div></div>
+      <div class="stat-card"><div class="stat-num">6</div><div class="stat-lbl">Problem Domains</div></div>
+      <div class="stat-card"><div class="stat-num">₹1L+</div><div class="stat-lbl">Prize Pool</div></div>
+      <div class="stat-card"><div class="stat-num">200+</div><div class="stat-lbl">Participants</div></div>
+      <div class="stat-card"><div class="stat-num">50+</div><div class="stat-lbl">Teams</div></div>
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-lbl">Industry Mentors</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- DOMAINS -->
+<section id="domains">
+  <div class="container">
+    <p class="sec-tag">Problem Tracks</p>
+    <h2 class="sec-title">Domains</h2>
+    <p class="sec-desc">Choose your battleground. Six domains, six opportunities to build something that matters.</p>
+    <div class="domains-grid">
+      <div class="domain-card"><div class="d-icon">🤖</div><div class="d-title">Artificial Intelligence & ML</div><div class="d-desc">Build intelligent systems using machine learning, NLP, or computer vision to solve real-world challenges at scale.</div><span class="d-tag">AI / ML</span></div>
+      <div class="domain-card"><div class="d-icon">🔗</div><div class="d-title">Web3 & Blockchain</div><div class="d-desc">Develop decentralized applications, smart contracts, or digital identity systems on blockchain platforms.</div><span class="d-tag">Blockchain</span></div>
+      <div class="domain-card"><div class="d-icon">🔒</div><div class="d-title">Cybersecurity</div><div class="d-desc">Create tools for threat detection, vulnerability assessment, privacy protection, or secure system architecture.</div><span class="d-tag">Security</span></div>
+      <div class="domain-card"><div class="d-icon">📡</div><div class="d-title">IoT & Hardware</div><div class="d-desc">Prototype smart devices, embedded systems, or sensor solutions that bridge the physical and digital world.</div><span class="d-tag">IoT</span></div>
+      <div class="domain-card"><div class="d-icon">🏥</div><div class="d-title">HealthTech</div><div class="d-desc">Design digital health platforms, diagnostic tools, patient monitoring apps, or mental wellness solutions.</div><span class="d-tag">Health</span></div>
+      <div class="domain-card"><div class="d-icon">🚀</div><div class="d-title">Open Innovation</div><div class="d-desc">No constraints. Build anything creating meaningful impact — edtech, fintech, sustainability, or social good.</div><span class="d-tag">Open Track</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- PRIZES -->
+<section id="prizes">
+  <div class="container">
+    <p class="sec-tag">Prize Pool</p>
+    <h2 class="sec-title">Win Big</h2>
+    <p class="sec-desc">Over ₹1,00,000 in cash prizes, goodies, and career opportunities up for grabs.</p>
+    <div class="prize-wrap">
+      <div class="prize-card silver">
+        <div class="p-badge">🥈</div>
+        <div class="p-place">2nd Place</div>
+        <div class="p-amount">₹30K</div>
+        <ul class="p-perks">
+          <li>Cash Prize</li>
+          <li>Trophy & Certificate</li>
+          <li>Swag Kit</li>
+        </ul>
+      </div>
+      <div class="prize-card gold">
+        <div class="p-badge">🏆</div>
+        <div class="p-place">1st Place</div>
+        <div class="p-amount">₹50K</div>
+        <ul class="p-perks">
+          <li>Cash Prize</li>
+          <li>Trophy & Certificate</li>
+          <li>Premium Swag Kit</li>
+          <li>Internship Opportunity</li>
+        </ul>
+      </div>
+      <div class="prize-card bronze">
+        <div class="p-badge">🥉</div>
+        <div class="p-place">3rd Place</div>
+        <div class="p-amount">₹20K</div>
+        <ul class="p-perks">
+          <li>Cash Prize</li>
+          <li>Trophy & Certificate</li>
+          <li>Swag Kit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="special-prizes">
+      <div class="sp-card"><div class="sp-lbl">Best AI Project</div><div class="sp-amt">₹5K</div><div class="sp-name">Domain Prize</div></div>
+      <div class="sp-card"><div class="sp-lbl">Best UI/UX Design</div><div class="sp-amt">₹5K</div><div class="sp-name">Design Prize</div></div>
+      <div class="sp-card"><div class="sp-lbl">Best Social Impact</div><div class="sp-amt">₹5K</div><div class="sp-name">Impact Prize</div></div>
+      <div class="sp-card"><div class="sp-lbl">Best Rookie Team</div><div class="sp-amt">₹5K</div><div class="sp-name">Freshers Prize</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container">
+    <p class="sec-tag">Event Timeline</p>
+    <h2 class="sec-title">Schedule</h2>
+    <p class="sec-desc">48 intense hours. Here's how the journey unfolds.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">Day 1 — Mar 15</button>
+      <button class="tab-btn" onclick="switchTab(1)">Day 2 — Mar 16</button>
+      <button class="tab-btn" onclick="switchTab(2)">Day 3 — Mar 17</button>
+    </div>
+    <div class="tab-panel active" id="tab-0">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">09:00 AM</div><div class="tl-event">Registration & Check-In</div><div class="tl-desc">Collect your participant kit, form teams, and get settled in the venue.</div></div>
+        <div class="tl-item"><div class="tl-time">11:00 AM</div><div class="tl-event">Inauguration Ceremony</div><div class="tl-desc">Welcome address by Director, HOD, and Chief Guests from industry.</div></div>
+        <div class="tl-item"><div class="tl-time">12:00 PM</div><div class="tl-event">Problem Statement Release — Hacking Begins!</div><div class="tl-desc">Domains and problem statements are revealed. The 48-hour clock starts.</div></div>
+        <div class="tl-item"><div class="tl-time">02:00 PM</div><div class="tl-event">Lunch Break</div><div class="tl-desc">Refuel — meals are on us.</div></div>
+        <div class="tl-item"><div class="tl-time">04:00 PM</div><div class="tl-event">Mentor Session 1</div><div class="tl-desc">One-on-one mentoring rounds with industry experts across all domains.</div></div>
+        <div class="tl-item"><div class="tl-time">08:00 PM</div><div class="tl-event">Dinner + Icebreaker Activity</div><div class="tl-desc">Quick team-building game. Keep those brains fresh and energy high.</div></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-1">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">08:00 AM</div><div class="tl-event">Breakfast + Morning Check-In</div><div class="tl-desc">Morning refreshments and a short team status check-in with coordinators.</div></div>
+        <div class="tl-item"><div class="tl-time">10:00 AM</div><div class="tl-event">Mid-Hackathon Progress Review</div><div class="tl-desc">Brief progress report submission. Mentors provide structured feedback.</div></div>
+        <div class="tl-item"><div class="tl-time">12:00 PM</div><div class="tl-event">Workshop: Pitching & Demo Tips</div><div class="tl-desc">Industry expert shares how to present your project effectively to judges.</div></div>
+        <div class="tl-item"><div class="tl-time">02:00 PM</div><div class="tl-event">Lunch Break</div><div class="tl-desc">Keep building. You're halfway there.</div></div>
+        <div class="tl-item"><div class="tl-time">05:00 PM</div><div class="tl-event">Mentor Session 2</div><div class="tl-desc">Final guided mentoring rounds before the last push.</div></div>
+        <div class="tl-item"><div class="tl-time">11:00 PM</div><div class="tl-event">Midnight Snacks 🍕</div><div class="tl-desc">Pizza and energy drinks to fuel the final crunch sprint.</div></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-2">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">10:00 AM</div><div class="tl-event">⏱ Hacking Ends — Submission Deadline</div><div class="tl-desc">All code pushed to GitHub. Demo decks and video links submitted.</div></div>
+        <div class="tl-item"><div class="tl-time">11:00 AM</div><div class="tl-event">Project Expo</div><div class="tl-desc">Teams present at their stations. Judges and audience evaluate each project.</div></div>
+        <div class="tl-item"><div class="tl-time">01:00 PM</div><div class="tl-event">Jury Deliberation & Lunch</div><div class="tl-desc">Judges finalize scores. Teams relax, reflect, and celebrate.</div></div>
+        <div class="tl-item"><div class="tl-time">03:00 PM</div><div class="tl-event">🏆 Award Ceremony</div><div class="tl-desc">Prize distribution, certificates, special recognitions, and closing remarks.</div></div>
+        <div class="tl-item"><div class="tl-time">04:30 PM</div><div class="tl-event">Group Photo & Farewell</div><div class="tl-desc">Official group photographs and goodbye. See you next year!</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="container">
+    <p class="sec-tag">Rules & Guidelines</p>
+    <h2 class="sec-title">The Rules</h2>
+    <p class="sec-desc">Keep it fair, keep it fun. Read these before you register.</p>
+    <div class="rules-grid">
+      <div class="rule-item"><div class="r-num">01</div><div class="r-text"><strong>Team Size:</strong> 2 to 4 members per team. Solo participation is not permitted.</div></div>
+      <div class="rule-item"><div class="r-num">02</div><div class="r-text"><strong>Original Work:</strong> All code must be written during the hackathon. Pre-built templates or prior projects are disqualified.</div></div>
+      <div class="rule-item"><div class="r-num">03</div><div class="r-text"><strong>Open Source:</strong> Third-party open-source libraries and public APIs are permitted and encouraged.</div></div>
+      <div class="rule-item"><div class="r-num">04</div><div class="r-text"><strong>Eligibility:</strong> Open to all undergraduate and postgraduate students with a valid college ID.</div></div>
+      <div class="rule-item"><div class="r-num">05</div><div class="r-text"><strong>Submission:</strong> Final code on a public GitHub repo + working demo or a recorded video walkthrough is mandatory.</div></div>
+      <div class="rule-item"><div class="r-num">06</div><div class="r-text"><strong>Judging Criteria:</strong> Innovation (30%), Technical Complexity (30%), Real-World Impact (20%), Presentation (20%).</div></div>
+      <div class="rule-item"><div class="r-num">07</div><div class="r-text"><strong>Conduct:</strong> Respectful behavior is mandatory. Harassment or plagiarism leads to immediate disqualification.</div></div>
+      <div class="rule-item"><div class="r-num">08</div><div class="r-text"><strong>Organizer Rights:</strong> The committee reserves the right to modify rules. All judge decisions are final and binding.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- SPONSORS -->
+<section id="sponsors">
+  <div class="container">
+    <p class="sec-tag">Partners & Sponsors</p>
+    <h2 class="sec-title">Sponsors</h2>
+    <p class="sec-desc">Backed by industry leaders who believe in the power of student-driven innovation.</p>
+    <div class="tier t-gold">
+      <div class="tier-lbl">🥇 Title Sponsor</div>
+      <div class="sponsors-row">
+        <div class="sp-box">TechCorp India</div>
+        <div class="sp-box">InnovateLabs</div>
+      </div>
+    </div>
+    <div class="tier t-silver">
+      <div class="tier-lbl">🥈 Silver Sponsors</div>
+      <div class="sponsors-row">
+        <div class="sp-box">CloudStack</div>
+        <div class="sp-box">DevZone</div>
+        <div class="sp-box">NextGen AI</div>
+      </div>
+    </div>
+    <div class="tier t-community">
+      <div class="tier-lbl">🤝 Community Partners</div>
+      <div class="sponsors-row">
+        <div class="sp-box">HackerEarth</div>
+        <div class="sp-box">GitHub Campus</div>
+        <div class="sp-box">MLH</div>
+        <div class="sp-box">AWS Educate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <p class="sec-tag">Common Questions</p>
+    <h2 class="sec-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Is there a registration fee?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">No! HackNova 2025 is completely free to participate in. Meals, snacks, and accommodation during the event are also provided at no cost to registered participants.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Who can participate?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">Any undergraduate or postgraduate student from any college or university with a valid student ID is eligible. All disciplines are welcome — not just CS students! Designers, domain experts, and business thinkers are equally valued.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Can I participate without a complete team?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">You need a team of 2–4 to compete. If you don't have a complete team, register individually and we'll help match you with others during our pre-event team formation session on Day 1.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What should I bring?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">Bring your laptop, charger, any hardware or peripherals you plan to use, and your college ID. We'll provide high-speed internet, power strips, meals, and overnight sleeping arrangements.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Do I need to know how to code?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">Coding skills are helpful but not mandatory. Great hackathon teams are diverse — we welcome UI/UX designers, product thinkers, domain experts, and storytellers. A well-rounded team often outperforms a purely technical one.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How will projects be judged?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">Projects are evaluated on Innovation (30%), Technical Complexity (30%), Real-World Impact (20%), and Demo Presentation (20%) by a panel of industry professionals and faculty judges.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Will there be mentors available during the event?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes! We'll have 10+ industry mentors from leading tech companies on-site throughout the event for both scheduled sessions and drop-in guidance rounds.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What happens after the hackathon?<span class="arr">+</span></button><div class="faq-a"><div class="faq-a-inner">Top projects will be showcased to our sponsor companies, some of which offer internship and pre-placement opportunities to standout teams. Certificates are issued to all participants.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-div"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="sec-tag">Get in Touch</p>
+    <h2 class="sec-title">Contact Us</h2>
+    <p class="sec-desc">Have questions? We're here to help. Reach out through any of the channels below.</p>
+    <div class="contact-grid">
+      <div class="contact-card"><div class="c-icon">📧</div><div class="c-lbl">Email</div><div class="c-val"><a href="mailto:hacknova@college.edu">hacknova@college.edu</a></div></div>
+      <div class="contact-card"><div class="c-icon">📱</div><div class="c-lbl">Phone / WhatsApp</div><div class="c-val"><a href="tel:+919876543210">+91 98765 43210</a><br><a href="tel:+919876543211">+91 98765 43211</a></div></div>
+      <div class="contact-card"><div class="c-icon">🏛️</div><div class="c-lbl">Venue</div><div class="c-val">[College Name],<br>[Department Name],<br>[City], [State]</div></div>
+      <div class="contact-card"><div class="c-icon">💬</div><div class="c-lbl">Community & Socials</div><div class="c-val"><a href="#">Join our Discord →</a><br><a href="#">@HackNova on Instagram</a><br><a href="#">LinkedIn Page</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">HackNova '25</div>
+  <p style="margin-bottom:.4rem">Organized by the [Department Name] · [College Name], [City]</p>
+  <p>© 2025 HackNova. All rights reserved. · Built with ❤️ by the organizing committee.</p>
+</footer>
+
+<script>
+// CANVAS PARTICLE NETWORK
+const cvs = document.getElementById('hero-canvas');
+const ctx = cvs.getContext('2d');
+let W, H, pts = [];
+function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; }
+function initPts() {
+  pts = [];
+  const n = Math.min(Math.floor(W * H / 12000), 120);
+  for (let i = 0; i < n; i++) pts.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35, r: Math.random()*1.2+.4 });
+}
+function draw() {
+  ctx.clearRect(0,0,W,H);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0,212,255,.55)'; ctx.fill();
+    for (let j = i+1; j < pts.length; j++) {
+      const q = pts[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+      if (d < 130) { ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle = `rgba(0,212,255,${.13*(1-d/130)})`; ctx.lineWidth = .6; ctx.stroke(); }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+resize(); initPts(); draw();
+window.addEventListener('resize', () => { resize(); initPts(); });
+
+// COUNTDOWN
+const target = new Date('2025-03-15T09:00:00').getTime();
+function tick() {
+  const diff = target - Date.now();
+  const pad = n => String(Math.max(0,n)).padStart(2,'0');
+  if (diff <= 0) { ['d','h','m','s'].forEach(id => document.getElementById('cd-'+id).textContent='00'); return; }
+  document.getElementById('cd-d').textContent = pad(Math.floor(diff/86400000));
+  document.getElementById('cd-h').textContent = pad(Math.floor(diff%86400000/3600000));
+  document.getElementById('cd-m').textContent = pad(Math.floor(diff%3600000/60000));
+  document.getElementById('cd-s').textContent = pad(Math.floor(diff%60000/1000));
+}
+setInterval(tick, 1000); tick();
+
+// TABS
+function switchTab(i) {
+  document.querySelectorAll('.tab-btn').forEach((b,j) => b.classList.toggle('active', i===j));
+  document.querySelectorAll('.tab-panel').forEach((p,j) => p.classList.toggle('active', i===j));
+}
+
+// FAQ
+function toggleFAQ(btn) {
+  const item = btn.parentElement, ans = item.querySelector('.faq-a'), isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-a').style.maxHeight='0'; });
+  if (!isOpen) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+</script>
+</body>
+</html>
